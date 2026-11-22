@@ -54,6 +54,8 @@ Custom configurations for [oh-my-zsh](https://ohmyz.sh/). This folder lives at `
 | `yanr` | `yarn` (typo-friendly) |
 | `shrug` | Copies `¯\_(ツ)_/¯` to clipboard |
 | `lenny` | Copies `( ͡° ͜ʖ ͡°)` to clipboard |
+| `tableflip` | Copies `(╯°□°）╯︵ ┻━┻` to clipboard |
+| `gimme` | Copies `༼ つ ◕_◕ ༽つ` to clipboard |
 | `wut` | Copies `ಠ_ಠ` to clipboard |
 
 #### Global pipe aliases
