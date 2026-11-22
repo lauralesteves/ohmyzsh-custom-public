@@ -24,5 +24,7 @@ alias yanr="yarn"
 # Shortcuts to emoji
 alias shrug="echo -n '¯\_(ツ)_/¯' | pbcopy"
 alias lenny="echo -n '( ͡° ͜ʖ ͡°)' | pbcopy"
+alias tableflip="echo -n '(╯°□°）╯︵ ┻━┻' | pbcopy"
+alias gimme="echo -n '༼ つ ◕_◕ ༽つ' | pbcopy"
 alias wut="echo -n 'ಠ_ಠ' | pbcopy"
 
