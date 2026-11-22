@@ -5,6 +5,7 @@ alias ohmyzsh="subl ~/.oh-my-zsh"
 alias awsconfig="subl ~/.aws"
 
 alias ll="ls -lgoh"
+alias lla="ls -lgoha"
 
 # Folders
 alias me="cd ~"
