@@ -49,6 +49,8 @@ Custom configurations for [oh-my-zsh](https://ohmyz.sh/). This folder lives at `
 | `awsconfig` | `subl ~/.aws` |
 | `me` | `cd ~` |
 | `custom` | `cd ~/.oh-my-zsh/custom` |
+| `pwdh` | Prints the current directory with `$HOME` shown as `~` |
+| `pwc` | Copies the `pwdh` path to clipboard |
 | `npm-global` | `npm -g ls --depth=0` |
 | `npm-local` | `npm ls --depth=0` |
 | `yanr` | `yarn` (typo-friendly) |

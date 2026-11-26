@@ -10,6 +10,9 @@ alias lla="ls -lgoha"
 # Folders
 alias me="cd ~"
 alias custom="cd ~/.oh-my-zsh/custom"
+# pwd with the home folder shown as ~ (a separate name: Warp relies on the real pwd)
+alias pwdh='print -r -- "${PWD/#$HOME/~}"'
+alias pwc='print -rn -- "${PWD/#$HOME/~}" | pbcopy'
 
 # Global pipe aliases (e.g. ps aux G docker, cat file L)
 alias -g G='| grep --color=auto -i'
