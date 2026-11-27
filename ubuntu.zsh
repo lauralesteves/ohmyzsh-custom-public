@@ -24,4 +24,9 @@ if [[ "$OSTYPE" == linux* ]]; then
     pbcopy()  { printf '\e]52;c;%s\a' "$(base64 | tr -d '\n')"; }
   fi
 
+  # neofetch left Debian 13 (the project was archived in 2024); fastfetch replaces it.
+  if (( ! $+commands[neofetch] )) && (( $+commands[fastfetch] )); then
+    alias neofetch='fastfetch'
+  fi
+
 fi
