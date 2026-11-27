@@ -254,6 +254,7 @@ Only loaded on Linux (`$OSTYPE` starting with `linux`), so macOS keeps its nativ
 |---|---|
 | `pbcopy` | `wl-copy` (Wayland), `xclip -selection clipboard` or `xsel --clipboard --input` (X11) |
 | `pbpaste` | `wl-paste --no-newline` (Wayland), `xclip -selection clipboard -o` or `xsel --clipboard --output` (X11) |
+| `neofetch` | `fastfetch`, only when `neofetch` is not installed (it left Debian 13) |
 
 The backend is picked when the shell starts: `wl-clipboard` when running under Wayland, then `xclip`, then `xsel`. They are defined as functions rather than plain aliases so that functions sourced earlier, like `gbcn` in `git.zsh`, also find them. Install one of the backends first:
 
