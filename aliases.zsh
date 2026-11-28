@@ -1,8 +1,8 @@
 # Configs
-alias zshconfig="subl ~/.zshrc ~/.oh-my-zsh/custom"
-alias bashconfig="subl ~/.bashrc"
-alias ohmyzsh="subl ~/.oh-my-zsh"
-alias awsconfig="subl ~/.aws"
+alias zshconfig="zed ~/.zshrc ~/.oh-my-zsh/custom"
+alias bashconfig="zed ~/.bashrc"
+alias ohmyzsh="zed ~/.oh-my-zsh"
+alias awsconfig="zed ~/.aws"
 
 alias ll="ls -lgoh"
 alias lla="ls -lgoha"

@@ -43,10 +43,10 @@ Custom configurations for [oh-my-zsh](https://ohmyz.sh/). This folder lives at `
 
 | Alias | Command |
 |---|---|
-| `zshconfig` | `subl ~/.zshrc ~/.oh-my-zsh/custom` |
-| `bashconfig` | `subl ~/.bashrc` |
-| `ohmyzsh` | `subl ~/.oh-my-zsh` |
-| `awsconfig` | `subl ~/.aws` |
+| `zshconfig` | `zed ~/.zshrc ~/.oh-my-zsh/custom` |
+| `bashconfig` | `zed ~/.bashrc` |
+| `ohmyzsh` | `zed ~/.oh-my-zsh` |
+| `awsconfig` | `zed ~/.aws` |
 | `me` | `cd ~` |
 | `custom` | `cd ~/.oh-my-zsh/custom` |
 | `pwdh` | Prints the current directory with `$HOME` shown as `~` |
