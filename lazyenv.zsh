@@ -8,95 +8,65 @@ else
   return 0
 fi
 
-## == Core Functions ===========================================================
+## == Tool Loaders =============================================================
 
-evalenv() {
-  local ENVNAME="$1"
-  local ENVEXPORT="$2"
-  local ENVEVAL="$3"
-
-  local ENVPATH="\${${ENVEXPORT}}"
-  echo "export ${ENVEXPORT}=\"\${${ENVEXPORT}:=${HOME}/.${ENVNAME}}\""
-  if (( ! ${+commands[${ENVNAME}]} )) && [[ -f ${ENVPATH}/bin/${ENVNAME} ]]; then
-    echo "export PATH=\"${ENVPATH}/bin:\${PATH}\""
-  fi
-
-  if (( ${+commands[${ENVNAME}]} )); then
-    echo "
-    export PATH=\"${ENVPATH}/bin:${ENVPATH}/shims:\${PATH}\"
-    $(eval ${ENVEVAL})
-    "
-  fi
+# nvm — Homebrew on macOS, ~/.nvm elsewhere
+_lazyenv_nvm() {
+  # nvm.sh does not parse with the global alias G active
+  setopt localoptions no_aliases
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  local script
+  for script in "$NVM_DIR/nvm.sh" /opt/homebrew/opt/nvm/nvm.sh /usr/local/opt/nvm/nvm.sh; do
+    if [[ -s "$script" ]]; then
+      source "$script" --no-use
+      break
+    fi
+  done
 }
-
-evalfn() {
-  local FNNAME="$1"
-  local FNEVAL="$2"
-
-  if (( ${+commands[${FNNAME}]} )); then
-    echo "$(eval ${FNEVAL})"
-  fi
-}
-
-ifF() {
-  ((eval "$1") && echo "$2") || echo "$3"
-}
-
-## == Lazy Command Registry ====================================================
-
-LAZYENV_COMMANDS=""
-lazyenv-add() {
-  LAZYENV_COMMANDS="${LAZYENV_COMMANDS=};evalenv $1 $2 \"$3\""
-}
-lazyfn-add() {
-  LAZYENV_COMMANDS="${LAZYENV_COMMANDS=};evalfn $1 \"$2\""
-}
-
-lazyenv-apply() {
-  zinit ice wait"2" id-as"_local/lazyenv" lucid \
-          eval"${LAZYENV_COMMANDS}" run-atpull
-  zinit light zdharma-continuum/null
-  typeset -U path
-}
-
-## == Tool Configuration =======================================================
-
-# nvm
-lazyenv-add nvm NVM_DIR "
-ifF '[[ \$OSTYPE == \"darwin\"* ]]' \
-'[[ -s \\\$(brew --prefix nvm)/nvm.sh ]] && source \\\$(brew --prefix nvm)/nvm.sh --no-use' \
-'[[ -s \"\${NVM_DIR}/nvm.sh\" ]] && . \"\${NVM_DIR}/nvm.sh\" --no-use
- [[ -s \"\${NVM_DIR}/bash_completion\" ]] && \. \"\${NVM_DIR}/bash_completion\"'
-"
 
 # pyenv + virtualenv
-lazyenv-add pyenv PYENV_ROOT "command pyenv init - && command pyenv virtualenv-init -"
-
-# Completions and hooks
-lazyfn-add direnv  "direnv hook zsh"
-lazyfn-add kubectl "kubectl completion zsh"
-lazyfn-add brew    "echo 'FPATH=\\\$(brew --prefix)/share/zsh/site-functions:\$FPATH'"
-
-lazyenv-apply
-
-## == Script-based lazy loads (zinit direct) ====================================
+_lazyenv_pyenv() {
+  export PYENV_ROOT="${PYENV_ROOT:-$HOME/.pyenv}"
+  [[ -x "$PYENV_ROOT/bin/pyenv" ]] && path=("$PYENV_ROOT/bin" $path)
+  (( ${+commands[pyenv]} )) || return 0
+  eval "$(command pyenv init - zsh)"
+  if command pyenv commands 2>/dev/null | command grep -qx virtualenv-init; then
+    eval "$(command pyenv virtualenv-init - zsh)"
+  fi
+}
 
 # GVM (Go Version Manager)
-zinit ice wait"2" lucid id-as"gvm" \
-  eval'[[ -s "$HOME/.gvm/scripts/gvm" ]] && source "$HOME/.gvm/scripts/gvm" && export PATH="$(go env GOPATH)/bin:$PATH"'
-zinit light zdharma-continuum/null
+_lazyenv_gvm() {
+  if [[ -s "$HOME/.gvm/scripts/gvm" ]]; then
+    source "$HOME/.gvm/scripts/gvm"
+    (( ${+commands[go]} )) && path=("$(go env GOPATH)/bin" $path)
+  fi
+}
 
 # SDKMAN
-zinit ice wait"2" lucid id-as"sdkman" \
-  eval'export SDKMAN_DIR="$HOME/.sdkman"; [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"'
-zinit light zdharma-continuum/null
+_lazyenv_sdkman() {
+  export SDKMAN_DIR="${SDKMAN_DIR:-$HOME/.sdkman}"
+  [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
+}
 
 # Google Cloud SDK
-zinit ice wait"2" lucid id-as"gcloud" \
-  eval'[[ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]] && source "$HOME/google-cloud-sdk/path.zsh.inc"; [[ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]] && source "$HOME/google-cloud-sdk/completion.zsh.inc"'
-zinit light zdharma-continuum/null
+_lazyenv_gcloud() {
+  [[ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]] && source "$HOME/google-cloud-sdk/path.zsh.inc"
+  [[ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]] && source "$HOME/google-cloud-sdk/completion.zsh.inc"
+}
 
-# Bun completions
-zinit ice wait"2" lucid id-as"bun-completions" \
-  eval'[[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"'
-zinit light zdharma-continuum/null
+# Completions and hooks
+_lazyenv_hooks() {
+  (( ${+commands[direnv]} )) && eval "$(direnv hook zsh)"
+  (( ${+commands[kubectl]} )) && eval "$(kubectl completion zsh)"
+  [[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
+}
+
+## == Lazy Registration ========================================================
+
+# SDKMAN and pyenv last, so their shims come first in PATH
+for _tool in hooks gcloud gvm nvm sdkman pyenv; do
+  zinit ice wait"2" lucid id-as"lazyenv-${_tool}" nocompile atload"_lazyenv_${_tool}; typeset -U path"
+  zinit light zdharma-continuum/null
+done
+unset _tool
