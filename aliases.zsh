@@ -7,6 +7,9 @@ alias awsconfig="zed ~/.aws"
 alias ll="ls -lgoh"
 alias lla="ls -lgoha"
 
+# neofetch was archived in 2024; fastfetch replaces it
+(( $+commands[fastfetch] )) && alias neofetch='fastfetch'
+
 # Folders
 alias me="cd ~"
 alias custom="cd ~/.oh-my-zsh/custom"
