@@ -171,17 +171,16 @@ Custom configurations for [oh-my-zsh](https://ohmyz.sh/). This folder lives at `
 
 Lazy environment loader that defers slow tool initialization to ~2 seconds after prompt using [zinit](https://github.com/zdharma-continuum/zinit). Significantly reduces shell startup time.
 
-| Tool | Method |
-|---|---|
-| nvm | `lazyenv-add` (with macOS brew detection) |
-| pyenv + virtualenv | `lazyenv-add` |
-| direnv | `lazyfn-add` |
-| kubectl | `lazyfn-add` |
-| brew completions | `lazyfn-add` |
-| gvm | zinit direct eval |
-| sdkman | zinit direct eval |
-| gcloud | zinit direct eval |
-| bun | zinit direct eval |
+Each group below is a loader function (`_lazyenv_<group>`) registered with the zinit `atload` ice and `wait"2"`. SDKMAN and pyenv load last, so their shims come first in `PATH`.
+
+| Group | Loads |
+|-|-|
+| `hooks` | direnv hook, kubectl completion, bun completions |
+| `gcloud` | Google Cloud SDK path and completion |
+| `gvm` | gvm, plus the Go `bin` folder of the active version |
+| `nvm` | nvm (Homebrew or `~/.nvm`) |
+| `sdkman` | SDKMAN |
+| `pyenv` | pyenv and pyenv-virtualenv |
 
 ---
 
