@@ -65,3 +65,23 @@ SPACESHIP_AWS_PREFIX="aws "
 SPACESHIP_AWS_SYMBOL="☁️  "
 SPACESHIP_AWS_COLOR="208"
 SPACESHIP_AWS_SHOW_IDENTITY=false   # true also shows user/role (runs `aws sts` every prompt, slow)
+
+# Google Cloud: show only the project (the upstream section prints "config/project").
+# Spaceship skips its own section file when spaceship_gcloud is already defined.
+spaceship_gcloud() {
+  [[ $SPACESHIP_GCLOUD_SHOW == false ]] && return
+  spaceship::exists gcloud || return
+  local dir=${CLOUDSDK_CONFIG:-"$HOME/.config/gcloud"}
+  [[ -f $dir/active_config ]] || return
+  local cfg=${CLOUDSDK_ACTIVE_CONFIG_NAME:-$(head -n1 $dir/active_config)}
+  local file=$dir/configurations/config_$cfg
+  [[ -f $file ]] || return
+  local project=$(sed -n 's/project = \(.*\)/\1/p' $file)
+  [[ -n $project ]] || return
+  spaceship::section \
+    --color "$SPACESHIP_GCLOUD_COLOR" \
+    --prefix "$SPACESHIP_GCLOUD_PREFIX" \
+    --suffix "${SPACESHIP_GCLOUD_SUFFIX:-$SPACESHIP_PROMPT_DEFAULT_SUFFIX}" \
+    --symbol "$SPACESHIP_GCLOUD_SYMBOL" \
+    "$project"
+}
