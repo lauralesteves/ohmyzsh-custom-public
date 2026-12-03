@@ -85,3 +85,28 @@ spaceship_gcloud() {
     --symbol "$SPACESHIP_GCLOUD_SYMBOL" \
     "$project"
 }
+
+# Hide sections inside some folders (and their subfolders): folder -> sections, space-separated.
+typeset -gA SPACESHIP_HIDE_IN=(
+  "$HOME/workspace/bossabox/reclameaqui" "aws"
+)
+
+_spaceship_hide_by_dir() {
+  local dir section var
+  # Remember each section's configured SHOW value once, then restore it before applying rules
+  for section in ${=SPACESHIP_HIDE_IN}; do
+    var="SPACESHIP_${(U)section}_SHOW"
+    (( ${+_spaceship_show_orig[$var]} )) || _spaceship_show_orig[$var]=${(P)var:-true}
+    typeset -g $var=${_spaceship_show_orig[$var]}
+  done
+  for dir in ${(k)SPACESHIP_HIDE_IN}; do
+    [[ $PWD == $dir || $PWD == $dir/* ]] || continue
+    for section in ${=SPACESHIP_HIDE_IN[$dir]}; do
+      typeset -g "SPACESHIP_${(U)section}_SHOW=false"
+    done
+  done
+}
+typeset -gA _spaceship_show_orig
+autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _spaceship_hide_by_dir
+_spaceship_hide_by_dir
