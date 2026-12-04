@@ -175,3 +175,6 @@ make() {
 
 # Switch AWS profile
 awsp() { export AWS_PROFILE="$1"; }
+
+# Copy file contents to clipboard
+cpc() { cat "$@" | pbcopy; }
