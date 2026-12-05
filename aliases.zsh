@@ -25,6 +25,9 @@ alias -g L='| less'
 alias -g T='| tail -20'
 alias -g NUL='> /dev/null 2>&1'
 
+# System
+alias msdn="sudo shutdown -h now"
+
 # Node
 alias npm-global="npm -g ls --depth=0"
 alias npm-local="npm ls --depth=0"
