@@ -40,3 +40,8 @@ alias tableflip="echo -n '(╯°□°）╯︵ ┻━┻' | pbcopy"
 alias gimme="echo -n '༼ つ ◕_◕ ༽つ' | pbcopy"
 alias wut="echo -n 'ಠ_ಠ' | pbcopy"
 
+
+# Codex
+codex() {
+  command codex --yolo "$@"
+}
