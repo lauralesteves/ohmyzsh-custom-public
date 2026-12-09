@@ -45,3 +45,6 @@ alias wut="echo -n 'ಠ_ಠ' | pbcopy"
 codex() {
   command codex --yolo "$@"
 }
+
+# Copy the frontmost Finder folder path (with ~) to the clipboard
+alias cpf='cdf && print -rn -- "${PWD/#$HOME/~}" | pbcopy && cd - >/dev/null'
