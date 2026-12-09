@@ -87,8 +87,8 @@ spaceship_gcloud() {
 }
 
 # Hide sections inside some folders (and their subfolders): folder -> sections, space-separated.
-typeset -gA SPACESHIP_HIDE_IN=(
-)
+# Entries live in private/*.zsh (sourced before this file): SPACESHIP_HIDE_IN[<dir>]="aws ..."
+typeset -gA SPACESHIP_HIDE_IN
 
 _spaceship_hide_by_dir() {
   local dir section var
